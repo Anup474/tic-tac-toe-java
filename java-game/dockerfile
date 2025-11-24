@@ -1,0 +1,14 @@
+# Use OpenJDK (Temurin) on Alpine Linux
+FROM eclipse-temurin:25-jdk-alpine
+
+# Set working folder
+WORKDIR /app
+
+# Copy all Java files to container
+COPY . /app/
+
+# Compile Java (change the file name if your main file is different)
+RUN javac TicTacToeAI.java
+
+# Run the Java program
+CMD ["java", "TicTacToeAI"]
